@@ -4,7 +4,15 @@
     Author     : bouchaib.lemaire
 --%>
 
+<%@page import="fr.devavance.metier.beans.User"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
+<%@ page import="package.fr.devavance.metier.beans.User" %>
+
+
+<jsp:useBean id="userBean" scope="request" class="fr.devavance.metier.beans.User" />
+
+<jsp:setProperty name="Usernom" property="userName" value="Dalla" />
+<jsp:getProperty name="User" property="userName" />
 
 
 
@@ -19,6 +27,11 @@
     <body>
         
         <div class="info_user">
+            
+            <p><%=userBean.getUserName()%></p>
+            
+            
+           
         </div>
      
         <div class="credentials">
