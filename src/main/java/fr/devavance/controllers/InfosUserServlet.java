@@ -1,5 +1,7 @@
-
+package fr.devavance.controllers;
+import fr.devavance.metier.beans.User;
 import java.io.IOException;
+import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
 import javax.servlet.http.HttpServlet;
@@ -11,7 +13,7 @@ import javax.servlet.http.HttpServletResponse;
  *
  * @author bouchaib.lemaire
  */
-@WebServlet(urlPatterns = {"/infos"})
+@WebServlet(name="ServletUser",urlPatterns = {"/infos"})
 public class InfosUserServlet extends HttpServlet {
 
      
@@ -38,9 +40,29 @@ public class InfosUserServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
        
-      
+        User user = createNewUser();
+        
+        request.setAttribute(KEY_USER, user);
+        
+        
+        RequestDispatcher dispat = request.getRequestDispatcher("infos_user.jsp");
+        dispat.forward(request,response);
+
+
+        return;
+        
+        
+     
     
     }
+    
+    protected User createNewUser(){
+        
+        User u = new User("alan", "mp2023t","admin",true);
+        return u;
+        
+    }
+    
 
   
 

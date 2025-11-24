@@ -18,6 +18,12 @@ public class User {
         this.profil="admin";
         this.auth=false;
     }
+    public User(String userName, String password, String profil, Boolean auth){
+        this.userName = userName;
+        this.password= password;
+        this.profil=profil;
+        this.auth=auth;
+    }
     
     public  String getUserName(){
         return this.userName;
@@ -25,7 +31,7 @@ public class User {
     public String getPassword(){
         return this.password;
     }
-    public String profil(){
+    public String getProfil(){
         return this.profil;
     }
     public Boolean getAuth(){
