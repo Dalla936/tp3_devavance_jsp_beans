@@ -8,12 +8,14 @@
 <%@ page import="fr.devavance.metier.beans.User" %>
 
 
-<jsp:useBean id="userBean" scope="request" class="fr.devavance.metier.beans.User" />
+<jsp:useBean id="user" scope="request" class="fr.devavance.metier.beans.User" />
+<%-- le id est celui du bean qui va etre envoyé dans la servlet par la request --%>
 
 
 
 
-<%-- Déclaration des des beans qui sont utilisés --%>
+
+<%-- Déclaration des des b`eans qui sont utilisés --%>
 
 <!DOCTYPE html>
 <html>
@@ -25,7 +27,10 @@
         
         <div class="info_user">
  
-           <% out.println("<p>"+userBean.getUserName()+"</p>");
+           <% out.println("<p> Username : "+user.getUserName()+"</p>");
+           out.println("<p> Password : "+user.getPassword()+"</p>");
+           out.println("<p> Profil : "+user.getProfil()+"</p>");
+           
            %>
            
             
