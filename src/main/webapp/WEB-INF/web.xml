@@ -12,4 +12,14 @@
     <welcome-file-list>
         <welcome-file>infos</welcome-file>       
     </welcome-file-list>
+    <servlet>
+        <servlet-name>InfosUserServlet</servlet-name>
+        <servlet-class>fr.devavance.controllers.InfosUserServlet</servlet-class>
+        
+        <init-param>
+            <param-name>csvPath</param-name>
+            <param-value>/WEB-INF/users.csv</param-value>
+        </init-param>
+        
+        </servlet>
 </web-app>
